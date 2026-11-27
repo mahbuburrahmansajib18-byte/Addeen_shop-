@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Honey Organic · Raw honey from small apiaries</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f5f7ef; --surface:#ffffff; --ink:#1e2a19; --muted:#5d6a55; --line:#dfe5d2;
+  --honey:#e3a21a; --honey-deep:#9a6200; --hive:#2b1c0a; --hive-ink:#fbeccb; --leaf:#3d5a2c;
+  --serif:'DM Serif Display',Georgia,serif; --sans:'Karla',system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --bg:#12170f; --surface:#1b2217; --ink:#eef2e6; --muted:#a8b49c; --line:#2c3626;
+    --honey-deep:#f0b840; --leaf:#a9cf8c;
+  }
+}
+:root[data-theme="dark"]{color-scheme:dark; --bg:#12170f; --surface:#1b2217; --ink:#eef2e6; --muted:#a8b49c; --line:#2c3626; --honey-deep:#f0b840; --leaf:#a9cf8c}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);min-height:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:400 24px var(--serif);text-decoration:none}
+.nav nav{display:flex;gap:22px}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--hive);color:var(--hive-ink);border:0;border-radius:99px;padding:13px 26px;font:700 16px var(--sans);text-decoration:none;cursor:pointer}
+.btn.honey{background:var(--honey);color:#2b1c0a}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:36px 0 72px}
+.hero h1{font-size:clamp(42px,6.4vw,84px)}
+.hero p{max-width:46ch;color:var(--muted);font-size:19px;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.jarbox{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:460px;width:100%;margin-inline:auto}
+.comb{position:absolute;inset:0;background:var(--honey);opacity:.9;
+  clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+.jarbox svg{position:relative;width:62%;filter:drop-shadow(0 18px 22px rgba(43,28,10,.35))}
+.drip{animation:drip 3.2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1)}}
+.strip{background:var(--hive);color:var(--hive-ink)}
+.strip ul{list-style:none;margin:0;padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:center;font-weight:500}
+section.block{padding:84px 0}
+.block h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:12px}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 36px}
+.pick{display:grid;grid-template-columns:260px 1fr;gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tabs button{text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:500 16px var(--sans);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--honey);border-color:var(--honey);color:#2b1c0a}
+.detail h3{font-size:34px;margin-bottom:6px}
+.swatch{height:14px;border-radius:99px;margin:14px 0;transition:background .3s}
+.notes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px;padding:0;list-style:none}
+.notes li{border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:14px;color:var(--muted)}
+.buy{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.price{font:400 32px var(--serif)}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:99px}
+.qty button{width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--ink);cursor:pointer}
+.qty output{min-width:28px;text-align:center;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;border-top:3px solid var(--honey);padding-top:14px}
+.steps li::before{content:counter(s);font:400 34px var(--serif);color:var(--honey-deep)}
+.steps h3{font-size:22px;margin:4px 0}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.fact h3{font-size:24px;margin-bottom:8px}
+.fact p{margin:0;color:var(--muted);font-size:16px}
+.quote{background:var(--hive);color:var(--hive-ink);border-radius:24px;padding:clamp(28px,5vw,60px)}
+.quote blockquote{margin:0;font:400 clamp(24px,3.2vw,38px)/1.25 var(--serif);max-width:28ch}
+.quote cite{display:block;margin-top:18px;font-style:normal;opacity:.8}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select{font:inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.msg{padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--leaf);color:var(--leaf);font-weight:700}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){
+  .hero,.order,.pick{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}
+  .nav nav{display:none}.tabs{flex-direction:row;flex-wrap:wrap}
+  .hero{padding-bottom:48px}section.block{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){.drip{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="#top">Honey Organic</a>
+    <nav aria-label="Main"><a href="#varieties">Varieties</a><a href="#process">From hive to jar</a><a href="#quality">Quality</a><a href="#order">Order</a></nav>
+    <a class="btn honey" href="#order">Buy honey</a>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <h1>Honey that tastes like the place it came from.</h1>
+      <p>Raw, unheated and unblended. Every jar comes from a single small apiary and is poured the week it’s harvested.</p>
+      <div class="cta"><a class="btn" href="#varieties">Choose your honey</a><a class="btn ghost" href="#process">See how we make it</a></div>
+    </div>
+    <div class="jarbox" aria-hidden="true">
+      <div class="comb"></div>
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <rect x="62" y="14" width="76" height="26" rx="6" fill="#2b1c0a"/>
+        <path d="M54 40h92c10 0 18 8 18 18v158c0 20-14 32-34 32H70c-20 0-34-12-34-32V58c0-10 8-18 18-18z" fill="#f3b72c"/>
+        <path d="M54 40h92c10 0 18 8 18 18v22H36V58c0-10 8-18 18-18z" fill="#d98e0c"/>
+        <path class="drip" d="M80 80h14v34c0 8-14 8-14 0z" fill="#d98e0c"/>
+        <rect x="44" y="130" width="112" height="70" rx="8" fill="#fff7e0"/>
+        <text x="100" y="160" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#2b1c0a">Honey</text>
+        <text x="100" y="182" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#3d5a2c">Organic</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="strip"><ul><li>Certified organic</li><li>Raw and unheated</li><li>Single-apiary jars</li><li>Lab-tested for purity</li></ul></div>
+
+<section class="block" id="varieties">
+  <div class="wrap">
+    <h2>Three honeys, three landscapes</h2>
+    <p class="lead">Each variety follows the flowers the bees visited that season, so colour and flavour change with the harvest.</p>
+    <div class="pick">
+      <div class="tabs" role="tablist" aria-label="Honey varieties" id="tabs"></div>
+      <div class="detail" role="tabpanel" id="detail"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="process" style="padding-top:0">
+  <div class="wrap">
+    <h2>From hive to jar</h2>
+    <p class="lead">Four steps, no heat and no additives.</p>
+    <ol class="steps">
+      <li><h3>Harvest</h3><p>We take only surplus frames and leave the colony enough to get through winter.</p></li>
+      <li><h3>Uncap and spin</h3><p>Wax caps are sliced off by hand and the honey is spun out at room temperature.</p></li>
+      <li><h3>Strain</h3><p>A coarse mesh removes wax and leaves the pollen in.</p></li>
+      <li><h3>Jar and label</h3><p>Glass jars are filled and labelled with the apiary and harvest date.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="quality" style="padding-top:0">
+  <div class="wrap">
+    <h2>What organic means here</h2>
+    <p class="lead">We hold ourselves to these standards on every batch.</p>
+    <div class="facts">
+      <div class="fact"><h3>Chemical-free apiaries</h3><p>Hives sit at least 3 km from conventional farmland and are treated without synthetic pesticides.</p></div>
+      <div class="fact"><h3>Never heated</h3><p>Honey stays below 40 °C, which keeps its natural enzymes and aroma.</p></div>
+      <div class="fact"><h3>Tested for purity</h3><p>Each batch is checked for moisture and added sugars before it is bottled.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" style="padding-bottom:84px">
+  <div class="quote">
+    <blockquote>The jar crystallised in winter and I loved it more. That’s how I know it’s real.</blockquote>
+    <cite>Sabrina K., customer since 2023</cite>
+  </div>
+</div>
+
+<section class="block" id="order" style="padding-top:0">
+  <div class="wrap order">
+    <div>
+      <h2>Order your jars</h2>
+      <p class="lead">Free delivery in Chattogram on orders over ৳2,000. We’ll confirm by phone before we dispatch.</p>
+      <p class="muted" style="color:var(--muted)">Prefer to talk first? Call +880 1700 000000.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Full name<input name="n" required autocomplete="name"></label>
+      <label>Phone<input name="p" type="tel" required autocomplete="tel"></label>
+      <label>Honey<select name="v" id="sel"></select></label>
+      <label>Jars<input name="q" id="qinp" type="number" min="1" max="20" value="1"></label>
+      <div class="price" id="total" aria-live="polite"></div>
+      <button class="btn honey" type="submit">Place order</button>
+      <div id="out" class="msg" hidden></div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Honey Organic</span><span>Raw honey from small apiaries in Bangladesh</span></div></footer>
+
+<script>
+const H=[
+ {id:'wild',n:'Wildflower',c:'#e0a21a',p:650,s:'Mixed meadow and mustard blossom',t:['Floral','Light and bright','Smooth finish'],d:'Our everyday jar. Gathered from fields where mustard and wild herbs bloom together.'},
+ {id:'lychee',n:'Lychee blossom',c:'#f1c75b',p:780,s:'Spring harvest from lychee orchards',t:['Fruity','Delicate','Slow to crystallise'],d:'Pale, fragrant and gently sweet, with a clean finish that works in tea.'},
+ {id:'forest',n:'Forest dark',c:'#7a4a0f',p:920,s:'Hill and forest nectar',t:['Malty','Deep and rich','Great on toast'],d:'Dark and full-bodied. Harvested from hill apiaries after the monsoon.'}
+];
+let cur=0,qty=1;
+const $=s=>document.querySelector(s);
+const fmt=n=>'৳'+n.toLocaleString('en-US');
+function show(){
+  const h=H[cur];
+  $('#tabs').innerHTML=H.map((x,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}">${x.n}</button>`).join('');
+  $('#detail').innerHTML=`<h3>${h.n}</h3><div class="muted" style="color:var(--muted)">${h.s}</div>
+   <div class="swatch" style="background:${h.c}"></div><p>${h.d}</p>
+   <ul class="notes">${h.t.map(t=>`<li>${t}</li>`).join('')}</ul>
+   <div class="buy"><span class="price">${fmt(h.p)}<small style="font:400 15px var(--sans);color:var(--muted)"> / 500 g jar</small></span>
+   <div class="qty"><button aria-label="Fewer jars" data-q="-1">−</button><output>${qty}</output><button aria-label="More jars" data-q="1">+</button></div>
+   <a class="btn honey" href="#order">Order this</a></div>`;
+  $('#sel').innerHTML=H.map((x,i)=>`<option value="${i}" ${i===cur?'selected':''}>${x.n} (${fmt(x.p)})</option>`).join('');
+  $('#qinp').value=qty; total();
+}
+function total(){$('#total').textContent='Total '+fmt(H[cur].p*qty)}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-i]');if(t){cur=+t.dataset.i;show();return}
+  const q=e.target.closest('[data-q]');if(q){qty=Math.min(20,Math.max(1,qty+ +q.dataset.q));show()}
+});
+$('#sel').addEventListener('change',e=>{cur=+e.target.value;show()});
+$('#qinp').addEventListener('input',e=>{qty=Math.min(20,Math.max(1,+e.target.value||1));total()});
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,o=$('#out');
+  if(!f.n.value.trim()||f.p.value.replace(/\D/g,'').length<8){
+    o.hidden=false;o.style.color='var(--ink)';o.style.borderColor='var(--honey)';
+    o.textContent='Enter your name and a phone number with at least 8 digits.';return;
+  }
+  o.hidden=false;o.style.color='';o.style.borderColor='';
+  o.textContent=`Thank you, ${f.n.value.trim()}. We’ll call you to confirm ${qty} × ${H[cur].n} (${fmt(H[cur].p*qty)}).`;
+  f.reset();
+});
+show();
+</script>
+</body>
+</html>
